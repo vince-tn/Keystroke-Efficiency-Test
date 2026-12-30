@@ -4,66 +4,99 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#00150c">
     <meta name="description" content="Test your typing efficiency and shortcut key usage in editing code. See how many keystrokes you need to match the target text.">
     <title>Keystroke Efficiency Test</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js" defer></script>
+    <script src="rain.js" defer></script>
     <script src="script.js" defer></script>
     <meta property="og:title" content="Keystroke Efficiency Test" />
     <meta property="og:description" content="Test your editing skills and efficiency with keyboard shortcuts." />
     <meta property="og:image" content="https://www.keystroketest.site/favicon.png" />
     <meta property="og:url" content="https://www.keystroketest.site/" />
     <meta property="og:type" content="website" />
-
-    
 </head>
 
-<header>
-    <h1><b><u>K</u>EYSTROKE EFFICIENCY TEST</b></h1>
-    <nav>
-        <a href="about.html">About</a> |
-        <a href="hints.html">Hints</a>
-    </nav>
-</header>
-
 <body>
-    <main>
-        <div id="openModal" class="modal">
-        <div class="modal-content">
-            <h2>Success!</h2>
-            <p id="countHere"></p>
-        </br>
-            <button id="retryButton">Retry</button>
-            <button id="closeModal">Exit</button>
-        </div>
+    <div id="rain" aria-hidden="true"></div>
+
+    <header>
+        <h1 id="title" aria-label="Keystroke Efficiency Test">KEYSTROKE EFFICIENCY TEST</h1>
+        <nav>
+            <a href="about.html">About</a> |
+            <a href="hints.html">Hints</a>
+        </nav>
+    </header>
+
+    <main class="game">
+        <p id="instruction" aria-live="polite">Turn your text into the target with as few keystrokes as you can.<br>Choose a difficulty, then start the challenge.</p>
+
+        <div class="textareaContainer">
+            <section class="panel">
+                <h2>Your text</h2>
+                <div id="inputEdit"><p class="loading">Loading the editor</p></div>
+            </section>
+            <section class="panel">
+                <h2>Target</h2>
+                <pre id="inputTarget"></pre>
+            </section>
         </div>
 
-        <div class="container">
-            <p id="instruction">Replicate the target text on the right.<br>Choose a difficulty then press start to begin the challenge.</p>
-            <div class="textareaContainer">
-                <div id="inputEdit"></div>
-                <div id="inputTarget"></div>
-            </div>
+        <div class="tape">
+            <div id="keys" aria-hidden="true"></div>
+            <p id="keyCount"></p>
+        </div>
+
+        <div id="pad" class="pad" hidden>
+            <button data-key="Control">Ctrl</button>
+            <button data-key="Shift">Shift</button>
+            <button data-key="Alt">Alt</button>
+            <button data-key="Tab">Tab</button>
+            <button data-key="Backspace">Bksp</button>
+            <button data-key="Home">Home</button>
+            <button data-key="ArrowUp" aria-label="Up">↑</button>
+            <button data-key="End">End</button>
+            <button data-key="d">D</button>
+            <button data-key="l">L</button>
+            <button data-key="ArrowLeft" aria-label="Left">←</button>
+            <button data-key="ArrowDown" aria-label="Down">↓</button>
+            <button data-key="ArrowRight" aria-label="Right">→</button>
+            <button data-key="/">/</button>
+            <button data-key="Enter">Enter</button>
+            <button id="phoneKeyboard" class="wide">Use phone keyboard</button>
+        </div>
+
         <div class="options">
-            <select id="difficultySelect">
-                <option value="easy">Easy</option>
-                <option value="medium">Medium</option>
-                <option value="hard">Hard</option>
-            </select>
-        <button id="startButton">Start Challenge</button>
+            <fieldset id="difficulty">
+                <legend>Difficulty</legend>
+                <label><input type="radio" name="difficulty" value="easy" checked><span>Easy</span></label>
+                <label><input type="radio" name="difficulty" value="medium"><span>Medium</span></label>
+                <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+            </fieldset>
+            <button id="startButton" class="button" disabled>Start Challenge</button>
         </div>
     </main>
+
+    <dialog id="openModal">
+        <h2>Success!</h2>
+        <p id="countHere"></p>
+        <p id="countDetail"></p>
+        <div class="choices">
+            <button id="nextButton" class="button">Next</button>
+            <button id="retryButton" class="button">Retry</button>
+            <button id="closeModal" class="button stop">Exit</button>
+        </div>
+    </dialog>
+
+    <footer>
+        <div class="logos">
+            <a href="https://github.com/vince-tn"><img src="images/github.png" alt="GitHub" width="32" height="32"></a>
+            <a href="https://www.paulalcantara.site/"><img src="images/mywebsite.png" alt="My website" width="32" height="32"></a>
+            <a href="https://www.reddit.com/user/vince_tn/"><img src="images/reddit.png" alt="Reddit" width="32" height="32"></a>
+        </div>
+        <p>© 2025 Keystroke Efficiency Test</p>
+    </footer>
 </body>
-
-<footer>
-    <p><u>                                                                                                        </u></p>
-    <br>
-    <div class="logos">
-        <a href="https://github.com/vince-tn"><img src="images/github.png" alt=""></a>
-        <a href="https://www.paulalcantara.site/"><img id="mywebsite" src="images/mywebsite.png" alt=""></a>
-        <a href="https://www.reddit.com/user/vince_tn/"><img src="images/reddit.png" alt=""></a>
-    </div>
-    <p>© 2025 Keystroke Efficiency Test</p>
-</footer>
-
 </html>
