@@ -130,7 +130,6 @@ const title = document.getElementById('title');
 if (title) {
     const words = title.textContent.split(' ');
     title.textContent = '';
-    let order = 0;
     words.forEach(word => {
         const wordElement = document.createElement('span');
         wordElement.className = 'word';
@@ -140,7 +139,6 @@ if (title) {
             const face = document.createElement('b');
             key.className = 'letter';
             key.dataset.letter = letter;
-            key.style.setProperty('--order', order++);
             face.textContent = letter;
             key.append(face);
             wordElement.append(key);
@@ -153,12 +151,44 @@ const letters = title ? [...title.querySelectorAll('.letter')] : [];
 const keycaps = [...document.querySelectorAll('kbd')];
 
 const letterPlaces = new Map();
+const caret = document.createElement('span');
+let typedLetters = stillRain.matches ? letters.length : 0;
+
+function moveCaret() {
+    const letter = letters[Math.max(typedLetters - 1, 0)];
+    if (!letter) return;
+    const x = letter.offsetLeft + (typedLetters ? letter.offsetWidth : 0);
+    caret.style.transform = `translate(${x}px, ${letter.offsetTop}px)`;
+}
+
+function typeTitle() {
+    if (typedLetters === letters.length) {
+        title.classList.remove('typing');
+        return;
+    }
+    const letter = letters[typedLetters++];
+    letter.classList.add('typed');
+    moveCaret();
+    const isWordEnd = !letter.nextElementSibling;
+    setTimeout(typeTitle, isWordEnd ? 190 : 45 + Math.random() * 45);
+}
+
+if (title) {
+    caret.className = 'caret';
+    caret.setAttribute('aria-hidden', 'true');
+    title.append(caret);
+    if (!stillRain.matches) {
+        title.classList.add('typing');
+        setTimeout(typeTitle, 300);
+    }
+}
 
 function findLetters() {
     letters.forEach(letter => {
         const box = letter.getBoundingClientRect();
         letterPlaces.set(letter, { x: box.left + box.width / 2, y: box.bottom + window.scrollY });
     });
+    moveCaret();
 }
 
 findLetters();

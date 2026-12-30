@@ -54,12 +54,12 @@ function showKeyCount() {
     keyCount.textContent = `${counter} ${counter === 1 ? 'keystroke' : 'keystrokes'}, best is ${best}`;
 }
 
-function showSlots() {
-    keys.replaceChildren(...Array.from({ length: challenge.keystrokes }, () => {
+function addSlots(amount) {
+    while (keys.children.length < Math.min(amount, challenge.keystrokes)) {
         const slot = document.createElement('span');
         slot.className = 'slot';
-        return slot;
-    }));
+        keys.append(slot);
+    }
 }
 
 function dropKey(name, order) {
@@ -68,6 +68,7 @@ function dropKey(name, order) {
     key.textContent = keyNames[name] || (name.length === 1 ? name.toUpperCase() : name);
 
     if (order <= challenge.keystrokes) {
+        addSlots(order + 3);
         keys.children[order - 1].append(key);
         return;
     }
@@ -98,7 +99,8 @@ function resetChallenge() {
     attempts++;
     textArea.updateOptions({ readOnly: false });
     textArea.setValue(challenge.editable);
-    showSlots();
+    keys.replaceChildren();
+    addSlots(8);
     showKeyCount();
     placeCursorAtEnd(textArea);
 }

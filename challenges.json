@@ -114,21 +114,21 @@
     "instruction": "Wrap lines in a block",
     "editable": "let a = 1;\nlet b = 2;",
     "target": "{\nlet a = 1;\nlet b = 2;\n}",
-    "keystrokes": 4
+    "keystrokes": 7
   },
   {
     "difficulty": "medium",
     "instruction": "Indent multiple lines",
     "editable": "console.log('A');\nconsole.log('B');",
     "target": "\tconsole.log('A');\n\tconsole.log('B');",
-    "keystrokes": 2
+    "keystrokes": 3
   },
   {
     "difficulty": "medium",
     "instruction": "Outdent multiple lines",
     "editable": "\tconsole.log('A');\n\tconsole.log('B');",
     "target": "console.log('A');\nconsole.log('B');",
-    "keystrokes": 2
+    "keystrokes": 3
   },
   {
     "difficulty": "medium",
@@ -142,7 +142,7 @@
     "instruction": "Swap two code blocks",
     "editable": "function a() {\n console.log('A');\n}\nfunction b() {\n console.log('B');\n}",
     "target": "function b() {\n console.log('B');\n}\nfunction a() {\n console.log('A');\n}",
-    "keystrokes": 6
+    "keystrokes": 7
   },
   {
     "difficulty": "medium",
@@ -170,7 +170,7 @@
     "instruction": "Move multiple lines down",
     "editable": "console.log('1');\nconsole.log('2');\nconsole.log('3');",
     "target": "console.log('2');\nconsole.log('3');\nconsole.log('1');",
-    "keystrokes": 3
+    "keystrokes": 4
   },
   {
     "difficulty": "medium",
@@ -191,14 +191,14 @@
     "instruction": "Select and wrap multiple lines",
     "editable": "let x = 1;\nlet y = 2;",
     "target": "try {\n let x = 1;\n let y = 2;\n} catch(e) {}",
-    "keystrokes": 6
+    "keystrokes": 30
   },
   {
     "difficulty": "medium",
     "instruction": "Swap and indent two blocks",
     "editable": "function a() {\n console.log('A');\n}\nfunction b() {\n console.log('B');\n}",
     "target": "\tfunction b() {\n console.log('B');\n}\nfunction a() {\n console.log('A');\n}",
-    "keystrokes": 7
+    "keystrokes": 9
   },
   {
     "difficulty": "medium",
@@ -227,14 +227,14 @@
     "instruction": "Swap nested blocks",
     "editable": "function foo() {\n if(true) {\n  console.log('A');\n }\n}\nfunction bar() {\n if(true) {\n  console.log('B');\n }\n}",
     "target": "function bar() {\n if(true) {\n  console.log('B');\n }\n}\nfunction foo() {\n if(true) {\n  console.log('A');\n }\n}",
-    "keystrokes": 6
+    "keystrokes": 10
   },
   {
     "difficulty": "hard",
     "instruction": "Duplicate nested block with indent",
     "editable": "if(x>0){\n console.log(x);\n}",
     "target": "if(x>0){\n console.log(x);\n}\n\tif(x>0){\n console.log(x);\n}",
-    "keystrokes": 5
+    "keystrokes": 6
   },
   {
     "difficulty": "hard",
@@ -262,28 +262,28 @@
     "instruction": "Swap multi-line blocks with indent",
     "editable": "if(a>0){\n console.log(a);\n}\nif(b>0){\n console.log(b);\n}",
     "target": "\tif(b>0){\n console.log(b);\n}\nif(a>0){\n console.log(a);\n}",
-    "keystrokes": 6
+    "keystrokes": 9
   },
   {
     "difficulty": "hard",
     "instruction": "Duplicate, indent, and move block",
     "editable": "for(let i=0;i<3;i++){\n console.log(i);\n}",
     "target": "for(let i=0;i<3;i++){\n console.log(i);\n}\n\tfor(let i=0;i<3;i++){\n console.log(i);\n}",
-    "keystrokes": 5
+    "keystrokes": 6
   },
   {
     "difficulty": "hard",
     "instruction": "Select multiple lines and wrap in a block",
     "editable": "let x=1;\nlet y=2;\nlet z=3;",
     "target": "{\t\t\tlet x=1;\n\t\t\tlet y=2;\n\t\t\tlet z=3;}",
-    "keystrokes": 5
+    "keystrokes": 7
   },
   {
     "difficulty": "hard",
     "instruction": "Move block above another block",
     "editable": "function first(){\n console.log('1');\n}\nfunction second(){\n console.log('2');\n}",
     "target": "function second(){\n console.log('2');\n}\nfunction first(){\n console.log('1');\n}",
-    "keystrokes": 4
+    "keystrokes": 7
   },
   {
     "difficulty": "hard",
@@ -297,14 +297,14 @@
     "instruction": "Swap nested blocks efficiently",
     "editable": "if(a){\n if(b){\n  console.log('A');\n }\n}\nif(c){\n if(d){\n  console.log('B');\n }\n}",
     "target": "if(c){\n if(d){\n  console.log('B');\n }\n}\nif(a){\n if(b){\n  console.log('A');\n }\n}",
-    "keystrokes": 8
+    "keystrokes": 10
   },
   {
     "difficulty": "hard",
     "instruction": "Whatever this is",
     "editable": "function a(){\n console.log('A');\n}\nfunction b(){\n console.log('B');\n}",
     "target": "function a(){\n console.log('A');\nf(unction b(){\n console.log('B');\n})\n}",
-    "keystrokes": 4
+    "keystrokes": 6
   },
   {
     "difficulty": "hard",
@@ -318,7 +318,7 @@
     "instruction": "Duplicate and move nested block above",
     "editable": "if(x>0){\n if(y>0){\n  console.log(x+y);\n }\n}",
     "target": "if(x>0){\n if(y>0){\n  console.log(x+y);\n }\n}\nif(x>0){\n if(y>0){\n  console.log(x+y);\n }\n}",
-    "keystrokes": 3
+    "keystrokes": 4
   }
 ]
 
